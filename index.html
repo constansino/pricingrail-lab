@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PricingRail Lab</title>
+    <meta
+      name="description"
+      content="PricingRail Lab turns a rough service brief into three pricing anchors, a payment plan, value layers, and a client-ready summary."
+    />
+    <meta property="og:title" content="PricingRail Lab" />
+    <meta
+      property="og:description"
+      content="Set a stronger price floor, cleaner middle anchor, and premium tier without rebuilding your quote each time."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <section class="hero-main">
+          <p class="eyebrow">Price anchor builder</p>
+          <h1>PricingRail Lab</h1>
+          <p class="lead">
+            Turn a vague service request into three pricing rails, a cleaner
+            payment structure, and a forwardable client summary in one pass.
+          </p>
+        </section>
+        <aside class="hero-side">
+          <p class="eyebrow">Useful for</p>
+          <ul>
+            <li>Freelancers selling premium packages</li>
+            <li>Studios anchoring scope without underpricing</li>
+            <li>Operators quoting faster without a sales team</li>
+          </ul>
+        </aside>
+      </header>
+
+      <main class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Pricing Inputs</h2>
+            <p>Shape your floor, urgency, trust level, payment cadence, and value layers.</p>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>Service lane</span>
+              <select id="serviceLane">
+                <option value="conversion sprint">Conversion sprint</option>
+                <option value="offer rebuild">Offer rebuild</option>
+                <option value="automation setup">Automation setup</option>
+                <option value="landing page build">Landing page build</option>
+                <option value="analytics cleanup">Analytics cleanup</option>
+                <option value="content system">Content system</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Buyer posture</span>
+              <select id="buyerPosture">
+                <option value="budget">Budget-sensitive</option>
+                <option value="balanced" selected>Balanced</option>
+                <option value="premium">Premium-ready</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Hourly floor (USD)</span>
+              <input id="hourlyFloor" type="number" min="25" max="1500" step="5" value="140" />
+            </label>
+
+            <label class="field">
+              <span>Planned hours</span>
+              <input id="hours" type="number" min="4" max="320" step="1" value="20" />
+            </label>
+
+            <label class="field">
+              <span>Urgency</span>
+              <select id="urgency">
+                <option value="normal">Normal</option>
+                <option value="tight">Tight</option>
+                <option value="rush">Rush</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Trust score</span>
+              <input id="trustScore" type="range" min="1" max="5" step="1" value="3" />
+              <strong id="trustValue">3 / 5</strong>
+            </label>
+
+            <label class="field">
+              <span>Payment style</span>
+              <select id="paymentStyle">
+                <option value="deposit">50/30/20 milestone split</option>
+                <option value="half">50/50 split</option>
+                <option value="monthly">Monthly billing</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Revision rounds</span>
+              <select id="revisions">
+                <option value="1">1 round</option>
+                <option value="2" selected>2 rounds</option>
+                <option value="3">3 rounds</option>
+                <option value="4">4 rounds</option>
+              </select>
+            </label>
+
+            <label class="field field-wide">
+              <span>Main outcome</span>
+              <textarea id="outcome" rows="4">Give the client a clearer buying path and faster execution without letting the project sprawl.</textarea>
+            </label>
+
+            <label class="field field-wide">
+              <span>Core deliverables</span>
+              <textarea id="deliverables" rows="4">Audit, decision framing, implementation work, QA pass, handoff summary</textarea>
+            </label>
+          </div>
+
+          <fieldset class="stack">
+            <legend>Value layers</legend>
+            <label><input type="checkbox" value="priority support" checked /> Priority support</label>
+            <label><input type="checkbox" value="analytics review" checked /> Analytics review</label>
+            <label><input type="checkbox" value="team training" /> Team training</label>
+            <label><input type="checkbox" value="launch checklist" checked /> Launch checklist</label>
+            <label><input type="checkbox" value="30-day optimization" /> 30-day optimization</label>
+            <label><input type="checkbox" value="fast-lane delivery" /> Fast-lane delivery</label>
+          </fieldset>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Pricing Output</h2>
+            <p>Keep the cheapest rail narrow, anchor with the middle rail, and let premium access stay expensive.</p>
+          </div>
+
+          <div class="tier-grid">
+            <article class="tier">
+              <p class="tier-label">Floor</p>
+              <strong id="floorPrice">$0</strong>
+              <span id="floorMeta"></span>
+            </article>
+            <article class="tier tier-featured">
+              <p class="tier-label">Anchor</p>
+              <strong id="anchorPrice">$0</strong>
+              <span id="anchorMeta"></span>
+            </article>
+            <article class="tier">
+              <p class="tier-label">Flagship</p>
+              <strong id="flagshipPrice">$0</strong>
+              <span id="flagshipMeta"></span>
+            </article>
+          </div>
+
+          <div class="card-grid">
+            <article class="card">
+              <h3>Anchor Note</h3>
+              <p id="anchorNote"></p>
+            </article>
+            <article class="card">
+              <h3>Payment Note</h3>
+              <p id="paymentNote"></p>
+            </article>
+            <article class="card">
+              <h3>Risk Note</h3>
+              <p id="riskNote"></p>
+            </article>
+            <article class="card">
+              <h3>Upgrade Note</h3>
+              <p id="upgradeNote"></p>
+            </article>
+            <article class="card card-large">
+              <div class="card-head">
+                <h3>Client-Ready Summary</h3>
+                <button id="copySummary" type="button">Copy</button>
+              </div>
+              <textarea id="clientSummary" rows="10" readonly></textarea>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>
+          <p class="eyebrow">Crypto payment address</p>
+          <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+        </div>
+        <button id="copyWallet" type="button">Copy Wallet</button>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
